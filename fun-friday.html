@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fun Friday Games</title>
+<style>
+  :root {
+    --navy: #0f1e3d;
+    --navy-2: #172a52;
+    --grid: rgba(120, 160, 230, 0.10);
+    --amber: #ffb020;
+    --amber-soft: #ffd27a;
+    --white: #f4f7ff;
+    --muted: #a9b8d8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+    color: var(--white);
+    background-color: var(--navy);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  header {
+    text-align: center;
+    padding: 36px 20px 12px;
+  }
+  .badge {
+    display: inline-block;
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--amber);
+    border: 2px solid var(--amber);
+    border-radius: 999px;
+    padding: 4px 14px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(36px, 7vw, 60px);
+    color: var(--amber);
+    text-shadow: 0 3px 0 rgba(0,0,0,0.35);
+  }
+  .sub {
+    margin: 10px auto 0;
+    max-width: 560px;
+    font-size: 19px;
+    color: var(--muted);
+  }
+  .filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0 6px;
+  }
+  .filters button {
+    font: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--white);
+    background: var(--navy-2);
+    border: 2px solid var(--muted);
+    border-radius: 999px;
+    padding: 9px 20px;
+    cursor: pointer;
+  }
+  .filters button.on {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--navy);
+  }
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 18px 20px 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+  }
+  a.tile {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--white);
+    background: var(--navy-2);
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 18px;
+    padding: 20px 18px 18px;
+    transition: transform 0.12s, border-color 0.12s;
+  }
+  a.tile:hover, a.tile:focus {
+    transform: translateY(-4px);
+    border-color: var(--amber);
+    outline: none;
+  }
+  .icon {
+    font-size: 54px;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .tile h2 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    color: var(--amber-soft);
+  }
+  .tile p {
+    margin: 0 0 14px;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--muted);
+    flex-grow: 1;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(255,176,32,0.15);
+    color: var(--amber);
+  }
+  .tag.app { background: rgba(255,255,255,0.12); color: var(--white); }
+  .hidden { display: none !important; }
+  footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  footer strong { color: var(--white); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">TECH LAB</div>
+  <h1>Fun Friday</h1>
+  <p class="sub">Pick a game, play, and have fun! Every game here is free and needs no sign-in.</p>
+  <div class="filters" role="group" aria-label="Show games for">
+    <button class="on" data-show="all">All games</button>
+    <button data-show="k2">K–2</button>
+    <button data-show="35">Grades 3–5</button>
+  </div>
+</header>
+
+<main id="games">
+  <a class="tile" data-for="k2 35" href="https://ariadnaroberson-collab.github.io/Tech-lab/balloon-pop.html" target="_blank" rel="noopener">
+    <div class="icon">🎈</div>
+    <h2>Balloon Pop</h2>
+    <p>Type the letters on the balloons to pop them before they float away.</p>
+    <div class="tags"><span class="tag">Typing</span><span class="tag">K–5</span></div>
+  </a>
+
+  <a class="tile" data-for="k2 35" href="https://www.typetastic.com/learn.html" target="_blank" rel="noopener">
+    <div class="icon">⌨️</div>
+    <h2>TypeTastic</h2>
+    <p>Build the keyboard and hop onto the keys with fun typing games.</p>
+    <div class="tags"><span class="tag">Typing</span><span class="tag">K–5</span></div>
+  </a>
+
+  <a class="tile" data-for="k2 35" href="https://musiclab.chromeexperiments.com/Song-Maker" target="_blank" rel="noopener">
+    <div class="icon">🎵</div>
+    <h2>Song Maker</h2>
+    <p>Tap the squares to make your own song, then press Play.</p>
+    <div class="tags"><span class="tag">Music</span><span class="tag">K–5</span></div>
+  </a>
+
+  <a class="tile" data-for="k2 35" href="https://quickdraw.withgoogle.com" target="_blank" rel="noopener">
+    <div class="icon">✏️</div>
+    <h2>Quick, Draw!</h2>
+    <p>Draw a picture fast and see if the computer can guess what it is.</p>
+    <div class="tags"><span class="tag">Drawing</span><span class="tag">AI</span><span class="tag">K–5</span></div>
+  </a>
+
+  <a class="tile" data-for="k2" href="https://pbskids.org/games" target="_blank" rel="noopener">
+    <div class="icon">📺</div>
+    <h2>PBS KIDS Games</h2>
+    <p>Play games with your favorite PBS KIDS friends.</p>
+    <div class="tags"><span class="tag">Learning</span><span class="tag">K–2</span></div>
+  </a>
+
+  <a class="tile" data-for="k2 35" href="https://toytheater.com" target="_blank" rel="noopener">
+    <div class="icon">🧸</div>
+    <h2>Toy Theater</h2>
+    <p>Puzzles, math, art, and music games for curious minds.</p>
+    <div class="tags"><span class="tag">Puzzles</span><span class="tag">K–5</span></div>
+  </a>
+
+  <a class="tile" data-for="35" href="https://spaceplace.nasa.gov/menu/play/" target="_blank" rel="noopener">
+    <div class="icon">🚀</div>
+    <h2>NASA Space Place</h2>
+    <p>Explore space with games about planets, stars, and rockets.</p>
+    <div class="tags"><span class="tag">Space</span><span class="tag">Grades 3–5</span></div>
+  </a>
+
+  <a class="tile" data-for="k2 35" href="https://www.scratchjr.org" target="_blank" rel="noopener">
+    <div class="icon">🐱</div>
+    <h2>ScratchJr</h2>
+    <p>Make your characters move, talk, and dance. ScratchJr is a free app, so ask a grown-up to install it on your tablet.</p>
+    <div class="tags"><span class="tag">Create</span><span class="tag app">App</span><span class="tag">K–5</span></div>
+  </a>
+</main>
+
+<footer>
+  <strong>For grown-ups:</strong> these are free learning games we use in Technology class.
+  None of them ask students to create an account. Please stay close by while your child plays,
+  and help with installing ScratchJr if you would like to try it at home.
+</footer>
+
+<script>
+  var buttons = document.querySelectorAll('.filters button');
+  var tiles = document.querySelectorAll('a.tile');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      buttons.forEach(function (b) { b.classList.remove('on'); });
+      btn.classList.add('on');
+      var show = btn.getAttribute('data-show');
+      tiles.forEach(function (t) {
+        var groups = t.getAttribute('data-for').split(' ');
+        t.classList.toggle('hidden', show !== 'all' && groups.indexOf(show) === -1);
+      });
+    });
+  });
+</script>
+</body>
+</html>
